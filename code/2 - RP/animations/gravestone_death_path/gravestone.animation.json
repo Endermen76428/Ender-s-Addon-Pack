@@ -1,0 +1,13 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.gravestone_death_path.gravestone.scale": {
+      "loop": true,
+      "bones": {
+        "all": {
+          "scale": "v.letters_scale"
+        }
+      }
+    }
+  }
+}

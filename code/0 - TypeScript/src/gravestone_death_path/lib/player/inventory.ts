@@ -1,4 +1,4 @@
-import { world, ItemStack, Container } from "@minecraft/server"
+import { Container, ItemStack, world } from "@minecraft/server"
 
 export const apiInventory = new class apiInventory {
   getItems(inv: Container, ids?: string | string[]): ItemSlot[] {

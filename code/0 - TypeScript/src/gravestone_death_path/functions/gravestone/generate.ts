@@ -1,4 +1,6 @@
-import { world, Block, BlockPermutation, BlockTypes, Player, Vector3 } from "@minecraft/server"
+import { Block, BlockPermutation, BlockTypes, Player, Vector3 } from "@minecraft/server"
+import { apiNumbers } from "../../../0-lib/math/numbers"
+import { apiConfigAdmin } from "../../lib/configAdmin"
 
 export const gravestoneGenerateTomb = new class GravestoneGenerateTomb {
   generate(player: Player, damageId?: string): Block | undefined {
@@ -9,9 +11,9 @@ export const gravestoneGenerateTomb = new class GravestoneGenerateTomb {
 
     const targetBlock = initialBlock.isAir || canReplace.has(initialBlock.typeId) ? initialBlock : this.getSafeBlock(initialBlock)
     const graveId = this.createGraveId(player.dimension.id, damageId)
-    const rot = player.getRotation().y +180
-    const dir = directions4[rot < 45 || rot > 315 ? 2 : rot > 45 && rot < 135 ? 3 : rot > 135 && rot < 225 ? 0 : 1]
-    targetBlock.setPermutation(BlockPermutation.resolve(graveId, {"minecraft:cardinal_direction": dir, "gravestone_death_path:breakable": false}))
+    const dir = directions4[apiNumbers.wrapRange(Math.floor((player.getRotation().y +225) /90) %4 +2, 0, 3)]
+    if(dir == undefined) return
+    targetBlock.setPermutation(BlockPermutation.resolve(graveId, {"minecraft:cardinal_direction": dir, "gravestone_death_path:breakable": !apiConfigAdmin.get("needKey")}))
 
     if(targetBlock.y > dimMin){
       const targetBlockBelow = targetBlock.below(1)
@@ -76,7 +78,7 @@ const preOffsets6: [number, number, number][] = [
   [ 0, -1,  0]
 ]
 
-const directions4: [string, string, string, string] = ["north", "east", "south", "west"]
+const directions4 = ["north", "east", "south", "west"]
 
 const dimensionIds: { [key: string]: string } = {
   "minecraft:nether": "_nether",

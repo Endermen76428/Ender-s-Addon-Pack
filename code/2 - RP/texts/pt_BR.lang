@@ -774,7 +774,7 @@ item.db:disenchanter_book=Livro Desencantador
 
 
 ## --------------------------------
-### Block
+## #region Block
 ## --------------------------------
 
 ## Akinari
@@ -906,25 +906,23 @@ tile.gravestone_death_path:gravestone_zombie_pigman.name=Lápide com Cabeça de 
 tile.gravestone_death_path:gravestone_end_zombie_pigman.name=Lápide do End com Cabeça de Piglin Zumbie
 tile.gravestone_death_path:gravestone_nether_zombie_pigman.name=Lápide do Nether com Cabeça de Piglin Zumbie
 
-block.warn.gravestone_death_path:gravestone.collect.other_owner=§cEssa lápide não é sua, não é possivel abrí-la.
+### Warn
+block.warn.gravestone_death_path:gravestone.collect.other_owner=§cEssa Lápide não é sua, não é possivel abrí-la.
 block.warn.gravestone_death_path:gravestone.already_collected=Essa Lápide já foi celetada!
 block.warn.gravestone_death_path:collect.key.need_key=§cVocê precisa de uma Chave para abrir essa gravestone.
-block.warn.gravestone_death_path:collect.key.other_gravestone=§cEssa chave não pertence a essa Gravestone!
-
-
+block.warn.gravestone_death_path:collect.key.other_gravestone=§cEssa chave não pertence a essa Lápide!
+## #endregion
 
 ## --------------------------------
-### Commands
+## #region Commands
 ## --------------------------------
 
 commands.gravestone_death_path.config=Abra as Configurações Pessoais
 commands.gravestone_death_path.config_adm=Abra as Configurações Globais
-commands.gravestone_death_path:skill=Abra seus Conhecimentos da Morte
-
-
+## #endregion
 
 ## --------------------------------
-### Dimensions
+## #region Dimensions
 ## --------------------------------
 
 dimension.gravestone_death_path:die1=Você morreu em %1 no 
@@ -932,20 +930,18 @@ dimension.gravestone_death_path:die2=Use a chave e siga sua Morte!
 dimension.gravestone_death_path:overworld=<§2Mundo Superior§r> - 
 dimension.gravestone_death_path:nether=<§4Nether§r> - 
 dimension.gravestone_death_path:the_end=<§5Fim§r> - 
-
-
+## #endregion
 
 ## --------------------------------
-### Entity
+## #region Entity
 ## --------------------------------
 
 entity.gravestone_death_path:gravestone_entity.name=Lápide
 entity.gravestone_death_path:ghost.name=Ceifador
-
-
+## #endregion
 
 ## --------------------------------
-### Items
+## #region Items
 ## --------------------------------
 
 ## Key
@@ -955,34 +951,33 @@ item.gravestone_death_path:gravestone_key_tp=Chave da Lápide Encantada
 item.warn.gravestone_death_path:key.corrupted=§cChave da Lápide Corrompida.
 item.warn.gravestone_death_path:key.invalid_owner=§cVocê não é o dono dessa chave.
 item.warn.gravestone_death_path:key.teleport_disabled=§cO teleport foi desativado nas configurações.
-
-
+## #endregion
 
 ## --------------------------------
-### Item Catalog
+## #region Item Catalog
 ## --------------------------------
 
 gravestone_death_path:itemGroup.name.gravestones=Lápides do Mundo Superior
 gravestone_death_path:itemGroup.name.gravestones_nether=Lápides do Nether
 gravestone_death_path:itemGroup.name.gravestones_end=Lápides do Fim
+## #endregion
 
+## --------------------------------------------------
+## #region Sound
+## --------------------------------------------------
 
+subtitles.item.gravestone_death_path:gravestone_key.tp.craft=Chave Teleporte Forjada
+subtitles.item.gravestone_death_path:gravestone_key.teleporting=Teletranspote de Lápide
+subtitles.item.gravestone_death_path:gravestone_key.teleport=Teleporte de Lápide
+## #endregion
 
 ## --------------------------------
-### Notifications
-## --------------------------------
-
-notification.gravestone_death_path:death_knowledge.incrised=Você recebeu §e%1§r de experiência do conhecimento da morte.
-
-
-
-## --------------------------------
-### UI
+## #region UI
 ## --------------------------------
 
 ## Config
 ui.gravestone_death_path:config.title=Configurações
-ui.gravestone_death_path:config.drop_gravestone=Soltar Gravestone ao coletar
+ui.gravestone_death_path:config.drop_gravestone=Soltar Lápide ao coletar
 ui.gravestone_death_path:config.path_type=Tipo do Death Path
 ui.gravestone_death_path:config.path_type.random_flame=Chama aleatório
 ui.gravestone_death_path:config.path_type.random_flame_reaper=Chama aleatório com Ceifador
@@ -995,19 +990,21 @@ ui.warn.gravestone_death_path:config.saved=Configurações Salvas
 
 ## Config Admin
 ui.gravestone_death_path:config.admin.title=Admin Configurações
-ui.gravestone_death_path:config.admin.allow_teleport=Permitir teleporte
-ui.gravestone_death_path:config.admin.need_key_to_open=Precisa da chave para abrir a Gravestone
 ui.gravestone_death_path:config.admin.skip_respawn_screen=Pular a tela de renascimento
+ui.gravestone_death_path:config.admin.allow_teleport=Permitir teleporte
+ui.gravestone_death_path:config.admin.allow_teleport.tip=Se ativo, permite usar e criar uma Chave Encantada para teleportar para o local da morte
+ui.gravestone_death_path:config.admin.need_key_to_open=Precisa da chave
+ui.gravestone_death_path:config.admin.need_key_to_open.tip=Você só pode abrir uma Lápide com a chave correspondente
+ui.gravestone_death_path:config.admin.need_owner=Somente dono da Lápide
+ui.gravestone_death_path:config.admin.need_owner.tip=Somente o dono da Lápide pode abri-la.\nSe desativado, qualquer um pode pegar os itens.\nIsso desativa automaticamente a opção "Precisa da chave"
+ui.gravestone_death_path:config.admin.disable_path=Desativar Rastreamento de Caminho
+ui.gravestone_death_path:config.admin.disable_path.tip=Desativa o rastremanto de todos os jogadores, ao morrer somente receberão a chave e a localização da morte
+ui.gravestone_death_path:config.path_slice=Corte de Caminho
+ui.gravestone_death_path:config.path_slice.tip=Ao passar por um mesmo lugar varias vezes o caminho registrado será cortado, o número indica a quantia de pontos anterios que serão analisados para o corte
+ui.gravestone_death_path:config.xp=Xp Guardado
+ui.gravestone_death_path:config.xp.tip=Porcentagem de XP que será guardado na Lápide
 
-## Death Knowledge
-ui.gravestone_death_path:death_knowledge.title=Conhecimento da Morte
-ui.gravestone_death_path:death_knowledge.remaining_points=Pontos restantes: %1
-ui.gravestone_death_path:death_knowledge.status.experience=[%1] - %2% Salvar Xp
-ui.gravestone_death_path:death_knowledge.status.teleport_key=[%1] - %2% Pegar Chave Encantada
-ui.gravestone_death_path:death_knowledge.experience=Salvar Xp\n§7[%1]
-ui.gravestone_death_path:death_knowledge.teleport_key=Pegar Chave Encantada\n§7[%1]
-
-ui.warn.grssavestone_death_path:no_point_remaining=§cYou have no point to use.
+ui.warn.gravestone_death_path:config.admin.saved=<System> §e%1§r Mudou as Configurações de Administrador das Lápides.
 
 ## Key Panel
 ui.gravestone_death_path:key.transform_into_tp=Criar Chave de Teleporte
@@ -1015,12 +1012,9 @@ ui.gravestone_death_path:key.transform_into_tp=Criar Chave de Teleporte
 ui.warn.gravestone_death_path:key.no_ender_pearl=§cVocê precisa de uma Pérola do Ender para criar uma Chave de Teleporte.
 ui.warn.gravestone_death_path:key.invalid_hand_key=§cO item em sua mão não é uma chave.
 ui.warn.gravestone_death_path:key.transformated_into_tp=Agora você pode teleportar com essa chave.
+## #endregion
 
 
-
-## --------------------------------
-### Description
-## --------------------------------
 
 
 

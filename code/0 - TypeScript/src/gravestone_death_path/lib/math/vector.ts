@@ -1,4 +1,4 @@
-import { world, Vector3 } from "@minecraft/server"
+import { Vector3 } from "@minecraft/server"
 
 export const apiVec3 = new class apiVec3 {
   public directions4: ["North", "East", "South", "West"] = ["North", "East", "South", "West"]

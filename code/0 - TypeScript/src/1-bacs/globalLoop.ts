@@ -1,3 +1,4 @@
+import { gravestoneFuncPathTracker } from "../gravestone_death_path/functions/deathPath/tracking"
 import { temporalBottleFuncBrewingStand } from "../temporal_bottle/functions/blocks/brewingStand"
 import { travelBackpackFuncFeed } from "../travel_backpack/functions/upgrades/feed/feedListener"
 import { temporalBottleFuncFurnace } from "../temporal_bottle/functions/blocks/furnace"
@@ -5,6 +6,9 @@ import { system } from "@minecraft/server"
 
 let enabledLoop = false
 const enabledFunctions: IEnabledFunctions = {
+  // Gravestone Death Path
+  gravestonePathTracker: false,
+
   // Temporal Bottle
   temporalBottleFurnace: false,
   temporalBottleBrewingStand: false,
@@ -16,6 +20,9 @@ const enabledFunctions: IEnabledFunctions = {
 function loop(tick: number): void {
   // Cancela o loop global
   if(enabledLoop == false) return
+
+  // Gravestone Death Path
+  if(enabledFunctions.gravestonePathTracker && tick == 19) gravestoneFuncPathTracker.update()
 
   // Temporal Bottle
   if(enabledFunctions.temporalBottleFurnace) temporalBottleFuncFurnace.update()
@@ -54,6 +61,9 @@ export function removeFromGlobalLoop<T extends keyof IEnabledFunctions>(type: T)
 }
 
 interface IEnabledFunctions {
+  // Gravestone Death Path
+  gravestonePathTracker: boolean
+
   // temporal Bottle
   temporalBottleFurnace: boolean
   temporalBottleBrewingStand: boolean

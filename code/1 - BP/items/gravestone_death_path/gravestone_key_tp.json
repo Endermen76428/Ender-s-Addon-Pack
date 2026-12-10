@@ -3,13 +3,11 @@
 	"minecraft:item": {
 		"description": {
 			"identifier": "gravestone_death_path:gravestone_key_tp",
-			"menu_category": { "category": "equipment" }
+			"menu_category": { "category": "none" }
 		},
 		"components": {
-			"gravestone_death_path:gravestone_key": {},
-			"minecraft:tags": {
-				"tags": [ "gravestone_death_path:gravestone_key" ]
-			},
+			"gravestone_death_path:gravestone_key_tp": {},
+			"minecraft:tags": { "tags": [ "gravestone_death_path:gravestone_key" ] },
 			"minecraft:glint": true,
 			"minecraft:max_stack_size": 1,
 			"minecraft:icon": "gravestone_death_path:gravestone_key"

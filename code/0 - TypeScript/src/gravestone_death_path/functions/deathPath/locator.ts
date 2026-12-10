@@ -1,7 +1,8 @@
-import { world, system, ItemStack, Block, Dimension, Player, Vector3, Entity } from "@minecraft/server"
+import { Block, Dimension, Entity, ItemStack, Player, system, Vector3 } from "@minecraft/server"
 import { apiItemDynamic, DeathPathPoint } from "../../lib/item/dynamic"
 import { apiConfig } from "../../lib/player/config"
 import { apiVec3 } from "../../lib/math/vector"
+import { DimensionsHash } from "./tracking"
 
 export const cacheDeathPathBykey = new Map<string, DeathPathPoint[]>() // Player Id + Key Lore > Path Points with smoothing
 const currentPoints = new Map<number, DeathPathPoint[]>()
@@ -9,33 +10,34 @@ let pointMapIndex = 0
 const animationStep = 10
 const maxDistance = 5 * 5
 // Smooth
-const segments = 10
+const segments = 7
 const invertSegments = 1 / segments
 
 export const deathPathLocator = new class DeathPathLocator {
   start(player: Player, item: ItemStack, block: Block): void {
+    const dimensionId = DimensionsHash.get(player.dimension.id)
+    if(dimensionId == undefined) return
+
     player.dimension.getEntities({type: "gravestone_death_path:ghost", tags: [`gravestone_death_path.owner: ${player.id}`]}).forEach(entity => entity.remove())
     const points = apiItemDynamic.getDeathPath(item)
 
     if(points.length < 1) return
 
-    const blockCenter = block.bottomCenter()
-    const blockUp = {x: blockCenter.x, y: blockCenter.y +1, z: blockCenter.z}
-    const index = this.getClosestPoint(block.dimension.id, blockCenter, points)
+    const blockUp = {x: block.x, y: block.y +1, z: block.z}
+    const index = this.getClosestPoint(dimensionId, block, points)
 
     const startPoint: DeathPathPoint | undefined = (() => {
       const info = points[index] ?? undefined
       if(!info) return undefined
 
-      const disX = info.pos.x - blockCenter.x, disY = info.pos.y - blockCenter.y, disZ = info.pos.z - blockCenter.z
+      const disX = info.pos.x - block.x, disY = info.pos.y - block.y, disZ = info.pos.z - block.z
       // console.warn("Distance:", disX * disX + disY * disY + disZ * disZ, "| Max:", maxDistance)
       if(disX * disX + disY * disY + disZ * disZ < maxDistance) return undefined
+      const dimension = DimensionsHash.get(block.dimension.id)
+      if(dimension == undefined) return
 
-      return {pos: blockUp, dimension: block.dimension.id}
+      return {pos: blockUp, dimension}
     })()
-
-    // console.warn("Normal:", JSON.stringify(points.slice(index).map(value => value.pos)))
-    // console.warn("Smooth:", JSON.stringify(smoothPath(points.slice(index), 20)))
 
     // Verifica se é um Death Path com Reaper
     if(apiConfig.get(player, "pathType") % 2 != 0){
@@ -94,7 +96,10 @@ export const deathPathLocator = new class DeathPathLocator {
     const points = currentPoints.get(pointMapIndex)
     if(!points) return
 
-    const index = this.getClosestPoint(entity.dimension.id, entity.location, points)
+    const dimensionId = DimensionsHash.get(entity.dimension.id)
+    if(dimensionId == undefined) return
+
+    const index = this.getClosestPoint(dimensionId, entity.location, points)
     const { pos, dimension } = points[index +1] ?? {}
 
     try {
@@ -151,18 +156,25 @@ export const deathPathLocator = new class DeathPathLocator {
     if(cache) return cache
 
     const points = smoothPath(apiItemDynamic.getDeathPath(item))
-    cacheDeathPathBykey.set(cacheId, points)
-    return points
+    if(points.length > 1){
+      cacheDeathPathBykey.set(cacheId, points)
+      return points
+    } else {
+      const point = points[0]
+      if(point == undefined) return []
+
+      cacheDeathPathBykey.set(cacheId, [{dimension: point.dimension, pos: {x: point.pos.x +0.5, y: point.pos.y +0.5, z: point.pos.z +0.5}}])
+      return [{dimension: point.dimension, pos: {x: point.pos.x +0.5, y: point.pos.y +0.5, z: point.pos.z +0.5}}]
+    }
   }
 
-  private getClosestPoint(startDimension: string, startPos: Vector3, points: DeathPathPoint[]): number {
-    const dimensionId = startDimension.replace("minecraft:", "")
+  private getClosestPoint(startDimension: number, startPos: Vector3, points: DeathPathPoint[]): number {
     const distances: (number | undefined)[] = []
     let currentIndex = 0
 
     while(currentIndex < points.length){
       const { pos, dimension } = points[currentIndex++] ?? {}
-      if(dimension != dimensionId || pos == undefined){
+      if(dimension != startDimension || pos == undefined){
         distances.push(undefined)
         continue
       }
@@ -206,7 +218,7 @@ function smoothPoint(points: DeathPathPoint[], result: DeathPathPoint[], i: numb
 
   for(let j = 0; j < segments; j++) {
     const t = j * invertSegments
-    result.push({pos: catmullRom(p0, p1, p2, p3, t), dimension: points[i]?.dimension ?? ""})
+    result.push({pos: catmullRom(p0, p1, p2, p3, t), dimension: points[i]?.dimension ?? 0})
   }
 }
 
@@ -216,24 +228,24 @@ function catmullRom(p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3, t: numbe
 
   return {
     x: 0.5 * (
-      (2 * p1.x) +
-      (-p0.x + p2.x) * t +
-      (2*p0.x - 5*p1.x + 4*p2.x - p3.x) * t2 +
-      (-p0.x + 3*p1.x - 3*p2.x + p3.x) * t3
+      (2 * (p1.x +0.5)) +
+      (-(p0.x +0.5) + (p2.x +0.5)) * t +
+      (2*(p0.x +0.5) - 5*(p1.x +0.5) + 4*(p2.x +0.5) - (p3.x +0.5)) * t2 +
+      (-(p0.x +0.5) + 3*(p1.x +0.5) - 3*(p2.x +0.5) + (p3.x +0.5)) * t3
     ),
 
     y: 0.5 * (
-      (2 * p1.y) +
-      (-p0.y + p2.y) * t +
-      (2*p0.y - 5*p1.y + 4*p2.y - p3.y) * t2 +
-      (-p0.y + 3*p1.y - 3*p2.y + p3.y) * t3
+      (2 * (p1.y +0.5)) +
+      (-(p0.y +0.5) + (p2.y +0.5)) * t +
+      (2*(p0.y +0.5) - 5*(p1.y +0.5) + 4*(p2.y +0.5) - (p3.y +0.5)) * t2 +
+      (-(p0.y +0.5) + 3*(p1.y +0.5) - 3*(p2.y +0.5) + (p3.y +0.5)) * t3
     ),
 
     z: 0.5 * (
-      (2 * p1.z) +
-      (-p0.z + p2.z) * t +
-      (2*p0.z - 5*p1.z + 4*p2.z - p3.z) * t2 +
-      (-p0.z + 3*p1.z - 3*p2.z + p3.z) * t3
+      (2 * (p1.z +0.5)) +
+      (-(p0.z +0.5) + (p2.z +0.5)) * t +
+      (2*(p0.z +0.5) - 5*(p1.z +0.5) + 4*(p2.z +0.5) - (p3.z +0.5)) * t2 +
+      (-(p0.z +0.5) + 3*(p1.z +0.5) - 3*(p2.z +0.5) + (p3.z +0.5)) * t3
     )
   }
 }

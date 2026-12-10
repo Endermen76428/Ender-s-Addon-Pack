@@ -1,4 +1,4 @@
-import { world, Player } from "@minecraft/server"
+import { Player } from "@minecraft/server"
 
 export const apiTimer = new class apiTimer {
   checkCooldown(player: Player, id: string): cooldownInfo {

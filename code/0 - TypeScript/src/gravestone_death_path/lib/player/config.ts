@@ -1,4 +1,4 @@
-import { world, Player } from "@minecraft/server"
+import { Player } from "@minecraft/server"
 
 const cachePlayerConfig = new Map<string, Config>()
 
@@ -9,8 +9,7 @@ export const apiConfig = new class ApiConfig {
 
     cachePlayerConfig.set(player.id, {
       dropGrave: (r => typeof r == "boolean" ? r : defaultConfig.dropGrave)(rawInfo.dropGrave),
-      pathType: (r => typeof r == "number" ? r : defaultConfig.pathType)(rawInfo.pathType),
-      pathCheck: (r => typeof r == "number" ? r : defaultConfig.pathCheck)(rawInfo.pathCheck)
+      pathType: (r => typeof r == "number" ? r : defaultConfig.pathType)(rawInfo.pathType)
     })
   }
 
@@ -24,11 +23,10 @@ export const apiConfig = new class ApiConfig {
   }
 
   update(player: Player, rawInfo: (string | number | boolean | undefined)[]): void {
-    const [ dropGrave, pathType, pathCheck ] = rawInfo
+    const [ dropGrave, pathType ] = rawInfo
     this.save(player, {
       dropGrave: (r => typeof r == "boolean" ? r : defaultConfig.dropGrave)(dropGrave),
-      pathType: (r => typeof r == "number" ? r : defaultConfig.pathType)(pathType),
-      pathCheck: (r => typeof r == "number" ? r : defaultConfig.pathCheck)(pathCheck)
+      pathType: (r => typeof r == "number" ? r : defaultConfig.pathType)(pathType)
     })
   }
 
@@ -40,12 +38,10 @@ export const apiConfig = new class ApiConfig {
 
 const defaultConfig: Config = {
   dropGrave: true,
-  pathType: 1, // Random fire with Reaper
-  pathCheck: 10
+  pathType: 1 // Dark fire with Reaper
 }
 
 interface Config {
   dropGrave: boolean
   pathType: number
-  pathCheck: number
 }

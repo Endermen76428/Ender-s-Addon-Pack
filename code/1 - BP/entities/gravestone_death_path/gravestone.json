@@ -7,11 +7,14 @@
       "is_spawnable": false,
       "is_experimental": false,
       "properties": {
-        "gravestone_death_path:xp": {
-          "type": "int",
-          "range": [0, 2147483647],
-          "default": 0
-        }
+        "gravestone_death_path:xp": { "type": "int", "range": [0, 2147483647], "default": 0 },
+        "gravestone_death_path:line1_1": { "type": "int", "range": [0, 2147483647], "default": 0, "client_sync": true },
+        "gravestone_death_path:line1_2": { "type": "int", "range": [0, 2147483647], "default": 0, "client_sync": true },
+        "gravestone_death_path:line1_3": { "type": "int", "range": [0, 2147483647], "default": 0, "client_sync": true },
+        "gravestone_death_path:line1_4": { "type": "int", "range": [0, 2147483647], "default": 0, "client_sync": true },
+        "gravestone_death_path:line1_5": { "type": "int", "range": [0, 2147483647], "default": 0, "client_sync": true },
+        "gravestone_death_path:line1_6": { "type": "int", "range": [0, 2147483647], "default": 0, "client_sync": true },
+        "gravestone_death_path:letter_amount": { "type": "int", "range": [0, 18], "default": 0, "client_sync": true }
       }
     },
 

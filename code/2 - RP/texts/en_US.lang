@@ -773,9 +773,9 @@ item.db:disenchanter_book=Disenchanter Book
 
 
 
-## --------------------------------
-### Block
-## --------------------------------
+## --------------------------------------------------
+## #region Block
+## --------------------------------------------------
 
 ## Akinari
 tile.gravestone_death_path:gravestone_akinari_dummy.name=Gravestone with Akinari Head
@@ -906,47 +906,43 @@ tile.gravestone_death_path:gravestone_zombie_pigman.name=Gravestone with Zombie 
 tile.gravestone_death_path:gravestone_end_zombie_pigman.name=The End Gravestone with Zombie Piglin Head
 tile.gravestone_death_path:gravestone_nether_zombie_pigman.name=Nether Gravestone with Zombie Piglin Head
 
+### Warn
 block.warn.gravestone_death_path:gravestone.collect.other_owner=§cThis is not your Gravestone, you cannot open it.
 block.warn.gravestone_death_path:gravestone.already_collected=This Gravestone has already been collected!
 block.warn.gravestone_death_path:collect.key.need_key=§cYou need a Key to open this gravestone.
 block.warn.gravestone_death_path:collect.key.other_gravestone=§cThis key does not belong to this Gravestone!
+## #endregion
 
-
-
-## --------------------------------
-### Commands
-## --------------------------------
+## --------------------------------------------------
+## #region Commands
+## --------------------------------------------------
 
 commands.gravestone_death_path.config=Open personal Settings
 commands.gravestone_death_path.config_adm=Open global Settings
-commands.gravestone_death_path:skill=Open your Death Knowledges
+## #endregion
 
-
-
-## --------------------------------
-### Dimensions
-## --------------------------------
+## --------------------------------------------------
+## #region Dimensions
+## --------------------------------------------------
 
 dimension.gravestone_death_path:die1=You die at %1 in 
 dimension.gravestone_death_path:die2=Use the key and follow your Death!
 dimension.gravestone_death_path:overworld=<§2Overworld§r> - 
 dimension.gravestone_death_path:nether=<§4Nether§r> - 
 dimension.gravestone_death_path:the_end=<§5The End§r> - 
+## #endregion
 
-
-
-## --------------------------------
-### Entity
-## --------------------------------
+## --------------------------------------------------
+## #region Entity
+## --------------------------------------------------
 
 entity.gravestone_death_path:gravestone_entity.name=Gravestone
 entity.gravestone_death_path:ghost.name=Reaper
+## #endregion
 
-
-
-## --------------------------------
-### Items
-## --------------------------------
+## --------------------------------------------------
+## #region Items
+## --------------------------------------------------
 
 ## Key
 item.gravestone_death_path:gravestone_key=Gravestone Key
@@ -955,31 +951,29 @@ item.gravestone_death_path:gravestone_key_tp=Enchanted Gravestone Key
 item.warn.gravestone_death_path:key.corrupted=§cCorrupted Gravestone Key.
 item.warn.gravestone_death_path:key.invalid_owner=§cYou are not the owner of this Key.
 item.warn.gravestone_death_path:key.teleport_disabled=§cTeleport has been disabled in settings.
+## #endregion
 
-
-
-## --------------------------------
-### Item Catalog
-## --------------------------------
+## --------------------------------------------------
+## #region Item Catalog
+## --------------------------------------------------
 
 gravestone_death_path:itemGroup.name.gravestones=Overworld Gravestones
 gravestone_death_path:itemGroup.name.gravestones_nether=Nether Gravestones
 gravestone_death_path:itemGroup.name.gravestones_end=The End Gravestones
+## #endregion
 
+## --------------------------------------------------
+## #region Sound
+## --------------------------------------------------
 
+subtitles.item.gravestone_death_path:gravestone_key.tp.craft=Forged Teleport Key
+subtitles.item.gravestone_death_path:gravestone_key.teleporting=Gravestone Teleporting
+subtitles.item.gravestone_death_path:gravestone_key.teleport=Gravestone Teleport
+## #endregion
 
-## --------------------------------
-### Notifications
-## --------------------------------
-
-## Death Knowledge
-notification.gravestone_death_path:death_knowledge.incrised=You received §e%1§r experience of death knowledge.
-
-
-
-## --------------------------------
-### UI
-## --------------------------------
+## --------------------------------------------------
+## #region UI
+## --------------------------------------------------
 
 ## Config
 ui.gravestone_death_path:config.title=Settings
@@ -996,19 +990,21 @@ ui.warn.gravestone_death_path:config.saved=Saved Settings
 
 ## Config Admin
 ui.gravestone_death_path:config.admin.title=Admin Settings
-ui.gravestone_death_path:config.admin.allow_teleport=Allow Teleport
-ui.gravestone_death_path:config.admin.need_key_to_open=Need a Key to open Gravestone
 ui.gravestone_death_path:config.admin.skip_respawn_screen=Skip Respawn Screen
+ui.gravestone_death_path:config.admin.allow_teleport=Allow Teleport
+ui.gravestone_death_path:config.admin.allow_teleport.tip=Allow to create and use an Enchanted Key to teleport to death location
+ui.gravestone_death_path:config.admin.need_key_to_open=Need Key
+ui.gravestone_death_path:config.admin.need_key_to_open.tip=You can only open a Gravestone with a matching key.
+ui.gravestone_death_path:config.admin.need_owner=Only Gravestone's owner
+ui.gravestone_death_path:config.admin.need_owner.tip=Only the owner of the Gravestone can open it.\nIf deactivated, anyone can take the items.\nThis automatically disables the "Need Key" option
+ui.gravestone_death_path:config.admin.disable_path=Disable Path Tracking
+ui.gravestone_death_path:config.admin.disable_path.tip=Disable tracking for all players, upon death, only the key and the location of death will be provided
+ui.gravestone_death_path:config.path_slice=Shortcut Amount
+ui.gravestone_death_path:config.path_slice.tip=When passing through the same place multiple times, the path tracking will be cut off, the number indicates the number of previous points that will be analyzed for the cut
+ui.gravestone_death_path:config.xp=Saved XP
+ui.gravestone_death_path:config.xp.tip=Percentage of XP that will be saved in the Gravestone
 
-## Death Knowledge
-ui.gravestone_death_path:death_knowledge.title=Death Knowledge
-ui.gravestone_death_path:death_knowledge.remaining_points=Remaining points: %1
-ui.gravestone_death_path:death_knowledge.status.experience=[%1] - %2% Xp Saved
-ui.gravestone_death_path:death_knowledge.status.teleport_key=[%1] - %2% Get Enchanted Key
-ui.gravestone_death_path:death_knowledge.experience=Xp \n§7[%1]
-ui.gravestone_death_path:death_knowledge.teleport_key=Get Enchanted Key\n§7[%1]
-
-ui.warn.grssavestone_death_path:no_point_remaining=§cYou have no point to use.
+ui.warn.gravestone_death_path:config.admin.saved=<System> §e%1§r Changed the Gravestone Admin Settings.
 
 ## Key Panel
 ui.gravestone_death_path:key.transform_into_tp=Create Teleport Key
@@ -1016,12 +1012,9 @@ ui.gravestone_death_path:key.transform_into_tp=Create Teleport Key
 ui.warn.gravestone_death_path:key.no_ender_pearl=§cYou need an Ender Pearl in your inventory to create a Teleport Key.
 ui.warn.gravestone_death_path:key.invalid_hand_key=§cThe item in your hand is not a Key.
 ui.warn.gravestone_death_path:key.transformated_into_tp=Now you can teleport with this key.
+## #endregion
 
 
-
-## --------------------------------
-### Description
-## --------------------------------
 
 
 

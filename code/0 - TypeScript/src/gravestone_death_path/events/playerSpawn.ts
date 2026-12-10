@@ -1,11 +1,15 @@
+import { addToGlobalLoop } from "../../1-bacs/globalLoop"
+import { gravestoneFuncPathTracker } from "../functions/deathPath/tracking"
+import { apiConfigAdmin } from "../lib/configAdmin"
 import { apiConfig } from "../lib/player/config"
 import { world } from "@minecraft/server"
-import { apiDeathKnowledge } from "../lib/player/deathKnowledge"
 
 world.afterEvents.playerSpawn.subscribe(({player, initialSpawn}) => {
   if(initialSpawn){
     apiConfig.load(player)
-    apiDeathKnowledge.load(player)
-    return
+    if(apiConfigAdmin.get("path") == false){
+      addToGlobalLoop("gravestonePathTracker")
+      gravestoneFuncPathTracker.loadPlayers()
+    }
   }
 })
